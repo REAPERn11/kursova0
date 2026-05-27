@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BORYSLAV0</title>
+    <link rel="icon" href="logo.png" type="image/x-icon">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body.modal-open {
+            overflow: hidden;
+            width: 100%;
+            padding-right: 15px;
+            position: relative;
+        }
+        body.modal-open::before {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            content: '';
+            background: linear-gradient(to bottom, #ffcccb, #fff6a2);
+            z-index: -1;
+        }
+        body::before {
+            transition: opacity 0.3s ease;
+        }
+        body.modal-open::before {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+
+<header>    
+    <a href="index.html">
+        <button type="submit" class="button" role="button">
+            <img src="golovna/pig.jpg" alt="Логотип">
+        </button>
+    </a>
+    <nav>
+        <div class="head_but" style=" padding: 10px; display: inline-block;">
+            <a href="#about" style="margin: 0 5px;">Про нас</a>
+            <a href="#top-dishes" style="margin: 0 5px;">Топ страв</a>
+            <a href="#facts" style="margin: 0 5px;">Цікаві факти</a>
+        </div>
+        <div class="head_but" style=" padding: 10px; display: inline-block;">
+            <a href="waters.html" style="margin: 0 5px;">Напої</a>
+            <a href="restoran.html" style="margin: 0 5px;">Ресторанні страви</a>
+            <a href="snack.html" style="margin: 0 5px;">Швидкий Перекус</a>
+        </div>
+    </nav>
+    <div id="auth-buttons" class="header-buttons">
+        <!-- динамічно заповнюється order.js -->
+    </div>
+</header>
+
+<main>
+    <section class="about" id="about">
+        <h3>Про нас</h3>
+        <div class="about-content">
+            <p>BORYSLAV0 — це місце, де гастрономія зустрічається з творчістю. Ми створюємо незабутній смак для кожного відвідувача.</p>
+            <p>Наша спілка різних постачальників об'єдналася в спільний проєкт BORYSLAV0. Ми пропонуємо унікальну можливість замовити страви з різних закладів одночасно, але зручно отримати все разом, як ніби з одного місця.</p>
+            <p>У чому сенс? Вам більше не потрібно витрачати час на пошуки окремих ресторанів та поетапне додавання страв у різних сервісах. У BORYSLAV0 ви можете всього за кілька кліків сформувати замовлення з різноманітних меню, заощадивши свій час і зусилля.</p>
+            <p>BORYSLAV0 — швидко, зручно, смачно!</p>
+        </div>
+    </section> 
+    <section class="burger-section">
+        <img src="golovna/burger.jpg" alt="Бургер" class="burger">
+        <h2>З'їси мене</h2>
+        <div class="invisible-border" id="top-dishes">
+            <h3>Якщо ви шукаєте справжню гастрономічну насолоду, наш фірмовий бургер — це саме те, що вам потрібно!
+                Виготовлений із соковитої котлети зі 100% натурального м’яса, свіжих овочів, ніжного сиру та нашого унікального соусу, цей бургер стане вашим улюбленим.
+                Ідеально просмажена булочка з легким хрустом додає йому особливого шарму.</h3>
+        </div>
+    </section>
+    
+    <section class="slider-container">
+        <button class="arrow left-arrow">&lt;</button>
+        <div class="slider" id="slider"></div>
+        <button class="arrow right-arrow">&gt;</button>
+    </section>
+    <div class="category-buttons">
+        <a href="waters.html"><button id="water-button">Напої</button></a>
+        <a href="restoran.html"><button id="restoran-button">Ресторанні страви</button></a>
+        <a href="snack.html"><button id="snack-button">Швидкий Перекус</button></a>
+    </div>
+
+    <section class="facts" id="facts">
+        <h3>Цікаві факти</h3>
+        <div class="info-box">
+            <ul>
+                <li>Свіжі інгредієнти: Наші страви готуються зі свіжих інгредієнтів, щоб забезпечити бездоганний смак і якість.</li>
+                <li>Органічні продукти: Ми підтримуємо здорове харчування, використовуючи лише органічні інгредієнти від перевірених постачальників.</li>
+                <li>Масштаб обслуговування: Щодня BORYSLAV0 обслуговує понад 500 гостей, даруючи незабутній гастрономічний досвід.</li>
+                <li>Унікальна концепція: BORYSLAV0 — це платформа, яка дозволяє об'єднати замовлення з різних закладів в одне, щоб ви отримали все зручно і швидко.</li>
+                <li>Економія часу: Ми допомагаємо зберегти ваш час, дозволяючи обрати страви з кількох місць за кілька кліків.</li>
+                <li>Турбота про клієнта: Ми створили проєкт, де гастрономія зустрічається з творчістю, щоб кожен клієнт отримував незабутній досвід.</li>
+                <li>Індивідуальний підхід: Ви можете легко підібрати страви на будь-який смак і бюджет, обираючи з широкого асортименту меню.</li>
+                <li>BORYSLAV0 — швидко, зручно, смачно!</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Модальне вікно замовлення -->
+    <div id="modal-overlay" class="modal-overlay">
+        <div id="order-modal" class="modal">
+            <div class="modal-content">
+                <button id="close-modal" class="close-modal-button" onclick="window.orderJs.closeModal()">&times;</button>
+                <h3>Оформлення замовлення</h3>
+                <form id="order-form">
+                    <label for="category">Оберіть категорію:</label>
+                    <select id="category">
+                        <option value="">Оберіть...</option>
+                        <option value="water">Напої</option>
+                        <option value="restaurant">Ресторанні страви</option>
+                        <option value="snack">Швидкий Перекус</option>
+                    </select>
+                    <div id="menu-list"></div>
+                    <div id="order-summary">
+                        <h4>Ваше замовлення:</h4>
+                        <ul id="selected-items"></ul>
+                        <p id="total-price">Загальна вартість: 0 грн</p>
+                        <button type="button" class="clear-order-button">Очистити замовлення</button>
+                    </div>
+                    <button type="submit">Оформити замовлення</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальне вікно історії замовлень -->
+    <div id="order-history-overlay" class="modal-overlay">
+        <div id="order-history-modal" class="modal">
+            <div class="modal-header">
+                <h3>Історія замовлень</h3>
+                <button id="close-order-history-modal" class="close-modal-button" onclick="window.orderJs.closeOrderHistoryModal()">&times;</button>
+            </div>
+            <div id="order-history-scroll-container">
+                <div id="order-history-content"></div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <p> © 2024 BORYSLAV0. Усі права захищено.</p>
+    <p>Телефон: 067 343 4444;</p>
+</footer>
+
+<script src="order.js"></script>
+</body>
+</html>

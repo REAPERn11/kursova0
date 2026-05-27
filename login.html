@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Вхід та Реєстрація</title>
+  <link rel="icon" href="logo.png" type="image/x-icon">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(to bottom, #917373, #6e6b49);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+    .container {
+      display: flex;
+      gap: 40px;
+    }
+    .form-box {
+      width: 350px;
+      background: white;
+      border-radius: 12px;
+      padding: 30px;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .form-box:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 25px rgba(0, 0, 0, 0.2);
+    }
+    h2 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 20px;
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+    }
+    label {
+      font-size: 14px;
+      font-weight: bold;
+      margin-bottom: 5px;
+      color: #555;
+    }
+    input {
+      padding: 12px;
+      margin-bottom: 20px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-size: 14px;
+      transition: border-color 0.3s ease;
+    }
+    input:focus {
+      border-color: #2575fc;
+      outline: none;
+    }
+    .btn {
+      padding: 12px;
+      background: #2575fc;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: background 0.3s ease;
+    }
+    .btn:hover {
+      background: #1a5bb8;
+    }
+    .hidden {
+      display: none;
+    }
+    .text-link {
+      margin-top: 20px;
+      text-align: center;
+      color: #555;
+    }
+    .link {
+      color: #2575fc;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .link:hover {
+      text-decoration: underline;
+    }
+    .error-message {
+      color: red;
+      font-size: 12px;
+      margin-top: -15px;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Форма входу (єдине поле: email або телефон) -->
+    <div class="form-box login-box">
+      <h2>Вхід</h2>
+      <form id="login-form">
+        <label for="login-identity">Email або номер телефону (+380XXXXXXXXX)</label>
+        <input type="text" id="login-identity" placeholder="example@gmail.com або +380501234567" required>
+        <label for="login-password">Пароль</label>
+        <input type="password" id="login-password" required>
+        <div id="login-error" class="error-message"></div>
+        <button type="submit" class="btn">Увійти</button>
+      </form>
+      <p class="text-link">Ще не маєш акаунта? <span onclick="toggleForm()" class="link">Зареєструватися</span></p>
+      <p class="text-link"><a href="index.html" class="link">Повернутися на головну</a></p>
+    </div>
+    
+    <!-- Форма реєстрації -->
+    <div class="form-box register-box hidden">
+      <h2>Реєстрація</h2>
+      <form id="register-form">
+        <label for="register-name">Ім'я</label>
+        <input type="text" id="register-name" required>
+        <label for="register-email">Електронна пошта (@gmail.com)</label>
+        <input type="email" id="register-email" required>
+        <label for="register-phone">Номер телефону (+380XXXXXXXXX)</label>
+        <input type="tel" id="register-phone" placeholder="+380501234567" required>
+        <label for="register-password">Пароль (не менше 8 символів)</label>
+        <input type="password" id="register-password" required>
+        <div id="register-error" class="error-message"></div>
+        <button type="submit" class="btn">Зареєструватися</button>
+      </form>
+      <p class="text-link">Вже маєш акаунт? <span onclick="toggleForm()" class="link">Увійти</span></p>
+      <p class="text-link"><a href="index.html" class="link">Повернутися на головну</a></p>
+    </div>
+  </div>
+
+  <script>
+    // Перемикання між формами
+    function toggleForm() {
+      document.querySelector('.login-box').classList.toggle('hidden');
+      document.querySelector('.register-box').classList.toggle('hidden');
+    }
+
+    // Валідація номера телефону (+380 + 9 цифр)
+    function validatePhone(phone) {
+      const phoneRegex = /^\+380\d{9}$/;
+      return phoneRegex.test(phone);
+    }
+
+    // Валідація email (@gmail.com)
+    function validateEmail(email) {
+      return email.endsWith('@gmail.com');
+    }
+
+    // Визначення, чи є введений рядок email-адресою
+    function isEmail(input) {
+      return input.includes('@') && input.endsWith('@gmail.com');
+    }
+
+    // Визначення, чи є введений рядок телефоном у форматі +380...
+    function isPhone(input) {
+      return input.startsWith('+380') && validatePhone(input);
+    }
+
+    // Автоматичне створення адміністратора, якщо його немає
+    function ensureDefaultAdmin() {
+      let users = JSON.parse(localStorage.getItem('eatery_users') || '[]');
+      const hasAdmin = users.some(u => u.role === 'Admin');
+      if (!hasAdmin) {
+        const adminId = users.length > 0 ? Math.max(...users.map(u => u.id)) + 1 : 1;
+        const defaultAdmin = {
+          id: adminId,
+          name: 'Admin',
+          email: 'admin@boryslav0.com',
+          phone: '+380000000000',
+          password: 'administrator',
+          role: 'Admin'
+        };
+        users.push(defaultAdmin);
+        localStorage.setItem('eatery_users', JSON.stringify(users));
+        console.log('Default admin created: email admin@boryslav0.com, phone +380000000000, password administrator');
+      }
+    }
+
+    // Обробка форми входу (єдине поле)
+    document.getElementById('login-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const identity = document.getElementById('login-identity').value.trim();
+      const password = document.getElementById('login-password').value;
+      
+      if (!identity) {
+        document.getElementById('login-error').textContent = 'Введіть email або номер телефону';
+        return;
+      }
+      
+      let user = null;
+      const users = JSON.parse(localStorage.getItem('eatery_users') || '[]');
+      
+      // Визначаємо, чи ввели email або телефон
+      if (isEmail(identity)) {
+        user = users.find(u => u.email === identity && u.password === password);
+      } else if (isPhone(identity)) {
+        user = users.find(u => u.phone === identity && u.password === password);
+      } else {
+        document.getElementById('login-error').textContent = 'Введіть коректний email (@gmail.com) або телефон (+380XXXXXXXXX)';
+        return;
+      }
+      
+      if (user) {
+        localStorage.setItem('currentUser', JSON.stringify({ 
+          id: user.id, 
+          name: user.name, 
+          email: user.email,
+          phone: user.phone,
+          role: user.role 
+        }));
+        window.location.href = 'index.html';
+      } else {
+        document.getElementById('login-error').textContent = 'Невірний email/телефон або пароль';
+      }
+    });
+
+    // Обробка форми реєстрації
+    document.getElementById('register-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('register-name').value.trim();
+      const email = document.getElementById('register-email').value.trim();
+      const phone = document.getElementById('register-phone').value.trim();
+      const password = document.getElementById('register-password').value;
+      
+      if (!name || !email || !phone || !password) {
+        document.getElementById('register-error').textContent = 'Заповніть всі поля';
+        return;
+      }
+      if (name.length <= 3) {
+        document.getElementById('register-error').textContent = 'Ім\'я має бути довшим за 3 символи';
+        return;
+      }
+      if (!validateEmail(email)) {
+        document.getElementById('register-error').textContent = 'Email повинен закінчуватись на @gmail.com';
+        return;
+      }
+      if (!validatePhone(phone)) {
+        document.getElementById('register-error').textContent = 'Номер телефону має бути у форматі +380XXXXXXXXX (9 цифр після +380)';
+        return;
+      }
+      if (password.length < 8) {
+        document.getElementById('register-error').textContent = 'Пароль повинен містити не менше 8 символів';
+        return;
+      }
+      
+      let users = JSON.parse(localStorage.getItem('eatery_users') || '[]');
+      if (users.find(u => u.phone === phone)) {
+        document.getElementById('register-error').textContent = 'Користувач з таким номером телефону вже існує';
+        return;
+      }
+      if (users.find(u => u.email === email)) {
+        document.getElementById('register-error').textContent = 'Користувач з таким email вже існує';
+        return;
+      }
+      
+      const newId = users.length > 0 ? Math.max(...users.map(u => u.id)) + 1 : 1;
+      const newUser = {
+        id: newId,
+        name: name,
+        email: email,
+        phone: phone,
+        password: password,
+        role: 'User'
+      };
+      users.push(newUser);
+      localStorage.setItem('eatery_users', JSON.stringify(users));
+      localStorage.setItem('currentUser', JSON.stringify({ 
+        id: newId, 
+        name: name, 
+        email: email,
+        phone: phone,
+        role: 'User' 
+      }));
+      window.location.href = 'index.html';
+    });
+
+    // При завантаженні сторінки створюємо адміністратора, якщо його немає
+    ensureDefaultAdmin();
+  </script>
+</body>
+</html>

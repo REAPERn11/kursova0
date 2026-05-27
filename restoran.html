@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BORYSLAV0 - Ресторанні страви</title>
+    <link rel="icon" href="logo.png" type="image/x-icon">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body.modal-open {
+            overflow: hidden;
+            width: 100%;
+            padding-right: 15px;
+            position: relative;
+        }
+        body.modal-open::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, #ffcccb, #fff6a2);
+            z-index: -1;
+        }
+        body::before {
+            transition: opacity 0.3s ease;
+        }
+        body.modal-open::before {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="index.html">
+        <button type="submit" class="button" role="button">
+            <img src="golovna/pig.jpg" alt="">
+        </button>
+    </a>
+    <nav>
+        <div class="head_but" style=" padding: 10px; display: inline-block;">
+            <a href="waters.html" style="margin: 0 5px;">Напої</a>
+            <a href="restoran.html" style="margin: 0 5px;">Ресторанні страви</a>
+            <a href="snack.html" style="margin: 0 5px;">Швидкий Перекус</a>
+        </div>
+    </nav>
+    <div id="auth-buttons" class="header-buttons"></div>
+</header>
+
+<main>
+    <section class="grid">
+        <h2>Основні страви</h2>
+        <div class="item" data-target="pork-medallions">
+            <img src="restoran/Медальйони з свинини.png" alt="Медальйони з свинини" onclick="showDishDetails('Медальйони з свинини', 'restoran/Медальйони з свинини.png', 'Ніжні свинячі медальйони з грибним соусом', 'Свинина, гриби, вершки, часник, спеції', '320г', 245)">
+            <p>Медальйони з свинини - 245₴</p>
+        </div>
+        <div class="item" data-target="beef-medallions">
+            <img src="restoran/Медальйони з яловичини.png" alt="big_h" onclick="showDishDetails('Медальйони з яловичини', 'restoran/Медальйони з яловичини.png', 'Медальйони з яловичини з соусом Демаглас', 'Яловичина, червоне вино, цибуля, морква, селера, спеції', '350г', 350)">
+            <p>Медальйони з яловичини - 350₴</p>
+        </div>
+        <div class="item" data-target="roasted-chicken">
+            <img src="restoran/Запечена половина курчати.jpg" alt="Anton" onclick="showDishDetails('Запечена половина курчати', 'restoran/Запечена половина курчати.jpg', 'Запечена курка з медом та гірчицею', 'Курка, мед, гірчиця, часник, розмарин', '400г', 210)">
+            <p>Запечена половина курчати - 210₴</p>
+        </div>
+
+        <h2>Гарячі закуски</h2>
+        <div class="item" data-target="breaded-shrimp">
+            <img src="restoran/Хвости королівських креветок у сухарях.png" alt="Креветки" onclick="showDishDetails('Хвости королівських креветок у сухарях', 'restoran/Хвости королівських креветок у сухарях.png', 'Креветки в паніруванні з соусом Тартар', 'Королівські креветки, сухарі, яйце, часник, майонез, корнішони', '250г', 320)">
+            <p>Хвости королівських креветок у сухарях - 320₴</p>
+        </div>
+        <div class="item" data-target="pork-ribs">
+            <img src="restoran/Реберця свинячі у гранатовому соусі.jpg" alt="rebra" onclick="showDishDetails('Реберця свинячі у гранатовому соусі', 'restoran/Реберця свинячі у гранатовому соусі.jpg', 'Ніжні свинячі реберця з гранатовим соусом', 'Свинячі реберця, гранатовий соус, мед, часник, спеції', '400г', 315)">
+            <p>Реберця свинячі у гранатовому соусі - 315₴</p>
+        </div>
+        <div class="item" data-target="mushroom-pancakes">
+            <img src="restoran/Млинці з білими грибами і томатами.png" alt="mlunci" onclick="showDishDetails('Млинці з білими грибами і томатами', 'restoran/Млинці з білими грибами і томатами.png', 'Млинці з начинкою з білих грибів та в\'ялених томатів', 'Борошно, яйця, молоко, білі гриби, в\'ялені томати, вершки', '300г', 190)">
+            <p>Млинці з білими грибами і томатами - 190₴</p>
+        </div>
+
+        <h2>Салати</h2>
+        <div class="item" data-target="tuna-salad">
+            <img src="restoran/Салат з тунцем.jpg" alt="tunec" onclick="showDishDetails('Салат з тунцем', 'restoran/Салат з тунцем.jpg', 'Свіжий салат з тунцем та овочами', 'Тунець, мікс салату, помідори, огірки, оливки, оливкова олія', '350г', 290)">
+            <p>Салат з тунцем - 290₴</p>
+        </div>
+        <div class="item" data-target="chicken-caesar">
+            <img src="restoran/Салат цезар з куркою.png" alt="s_anton" onclick="showDishDetails('Салат Цезар з куркою', 'restoran/Салат цезар з куркою.png', 'Класичний салат Цезар з куркою', 'Куряче філе, салат Ромен, крутони, пармезан, соус Цезар', '300г', 240)">
+            <p>Салат цезар з куркою - 240₴</p>
+        </div>
+        <div class="item" data-target="salmon-salad">
+            <img src="restoran/Салат з філе лосося та манго.png" alt="Салат з лососем" onclick="showDishDetails('Салат з філе лосося та манго', 'restoran/Салат з філе лосося та манго.png', 'Екзотичний салат з лососем та манго', 'Філе лосося, манго, авокадо, мікс салату, соус з лайму', '320г', 330)">
+            <p>Салат з філе лосося та манго - 330₴</p>
+        </div>
+    </section>
+
+    <!-- Модальне вікно деталей страви -->
+    <div id="dish-modal" class="dish-modal">
+        <div class="dish-modal-content">
+            <button class="close-dish-modal" onclick="closeDishModal()">&times;</button>
+            <img id="dish-modal-image" src="" alt="">
+            <h3 id="dish-modal-title"></h3>
+            <p id="dish-modal-description"></p>
+            <p class="composition" id="dish-modal-composition"></p>
+            <p class="weight" id="dish-modal-weight"></p>
+            <p class="price" id="dish-modal-price"></p>
+            <button class="custom-button" onclick="addToOrderFromModal()">Замовити</button>
+        </div>
+    </div>
+
+    <!-- Модальне вікно замовлення -->
+    <div id="modal-overlay" class="modal-overlay">
+        <div id="order-modal" class="modal">
+            <div class="modal-content">
+                <button id="close-modal" class="close-modal-button" onclick="window.orderJs.closeModal()">&times;</button>
+                <h3>Оформлення замовлення</h3>
+                <form id="order-form">
+                    <label for="category">Оберіть категорію:</label>
+                    <select id="category">
+                        <option value="">Оберіть...</option>
+                        <option value="water">Напої</option>
+                        <option value="restaurant">Ресторанні страви</option>
+                        <option value="snack">Швидкий Перекус</option>
+                    </select>
+                    <div id="menu-list"></div>
+                    <div id="order-summary">
+                        <h4>Ваше замовлення:</h4>
+                        <ul id="selected-items"></ul>
+                        <p id="total-price">Загальна вартість: 0 грн</p>
+                        <button type="button" class="clear-order-button">Очистити замовлення</button>
+                    </div>
+                    <button type="submit">Оформити замовлення</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальне вікно історії замовлень -->
+    <div id="order-history-overlay" class="modal-overlay">
+        <div id="order-history-modal" class="modal">
+            <div class="modal-header">
+                <h3>Історія замовлень</h3>
+                <button id="close-order-history-modal" class="close-modal-button" onclick="window.orderJs.closeOrderHistoryModal()">&times;</button>
+            </div>
+            <div id="order-history-scroll-container">
+                <div id="order-history-content"></div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <p> © 2024 BORYSLAV0. Усі права захищено.</p>
+    <p>Телефон: 067 343 4444;</p>
+</footer>
+
+<script src="order.js"></script>
+<script>
+    let currentModalItem = null;
+
+    function showDishDetails(title, imageSrc, description, composition, weight, price) {
+        document.body.classList.add('modal-open');
+        currentModalItem = {
+            name: title,
+            price: price,
+            category: 'restaurant'
+        };
+        const modal = document.getElementById('dish-modal');
+        document.getElementById('dish-modal-image').src = imageSrc;
+        document.getElementById('dish-modal-title').textContent = title;
+        document.getElementById('dish-modal-description').textContent = description;
+        document.getElementById('dish-modal-composition').textContent = `Склад: ${composition}`;
+        document.getElementById('dish-modal-weight').textContent = `Вага: ${weight}`;
+        document.getElementById('dish-modal-price').textContent = `${price} ₴`;
+        modal.classList.add('visible');
+    }
+
+    function closeDishModal() {
+        document.body.classList.remove('modal-open');
+        document.getElementById('dish-modal').classList.remove('visible');
+        currentModalItem = null;
+    }
+
+    function addToOrderFromModal() {
+        if (!currentModalItem) return;
+        if (window.orderJs && window.orderJs.addToOrderFromModal) {
+            window.orderJs.addToOrderFromModal(currentModalItem);
+            closeDishModal();
+        }
+    }
+
+    // Закриття модалки деталей по кліку на фон (overlay)
+    document.getElementById('dish-modal')?.addEventListener('click', function(e) {
+        if (e.target === this) closeDishModal();
+    });
+
+    // Закриття модалки замовлення по кліку на фон (через order.js, але дублюємо для безпеки)
+    const modalOverlay = document.getElementById('modal-overlay');
+    if (modalOverlay) {
+        modalOverlay.addEventListener('click', function(e) {
+            if (e.target === modalOverlay) window.orderJs.closeModal();
+        });
+    }
+
+    // Закриття історії по кліку на фон
+    const historyOverlay = document.getElementById('order-history-overlay');
+    if (historyOverlay) {
+        historyOverlay.addEventListener('click', function(e) {
+            if (e.target === historyOverlay) window.orderJs.closeOrderHistoryModal();
+        });
+    }
+</script>
+</body>
+</html>

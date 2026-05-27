@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BORYSLAV0 - Швидкий Перекус</title>
+    <link rel="icon" href="logo.png" type="image/x-icon">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body.modal-open {
+            overflow: hidden;
+            width: 100%;
+            padding-right: 15px;
+            position: relative;
+        }
+        body.modal-open::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, #ffcccb, #fff6a2);
+            z-index: -1;
+        }
+        body::before {
+            transition: opacity 0.3s ease;
+        }
+        body.modal-open::before {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="index.html">
+        <button type="submit" class="button" role="button">
+            <img src="golovna/pig.jpg" alt="">
+        </button>
+    </a>
+    <nav>
+        <div class="head_but" style=" padding: 10px; display: inline-block;">
+            <a href="waters.html" style="margin: 0 5px;">Напої</a>
+            <a href="restoran.html" style="margin: 0 5px;">Ресторанні страви</a>
+            <a href="snack.html" style="margin: 0 5px;">Швидкий Перекус</a>
+        </div>
+    </nav>
+    <div id="auth-buttons" class="header-buttons"></div>
+</header>
+
+<main>
+    <section class="grid">
+        <h2>Піци</h2>
+        <div class="item" data-target="four-cheese-pizza">
+            <img src="snack/Піца “4 сири”1.jpg" alt="pizza" onclick="showSnackDetails('Піца “4 сири”', 'snack/Піца “4 сири”1.jpg', 'Піца з чотирма видами сиру', 'Тісто, моцарелла, горгонзола, пармезан, чеддер, томатний соус', '550г', 330)">
+            <p>Піца "4 сири" - 330₴</p>
+        </div>
+        <div class="item">
+            <img src="snack/Піца “Скіфська фірмова”1.jpg" alt="pizza1" onclick="showSnackDetails('Піца “Скіфська фірмова”', 'snack/Піца “Скіфська фірмова”1.jpg', 'Фірмова піца з м\'ясною начинкою', 'Тісто, куряче філе, бекон, печериці, моцарелла, томатний соус', '600г', 260)">
+            <p>Піца "Скіфська фірмова" - 260₴</p>
+        </div>
+        <div class="item">
+            <img src="snack/pizza3.jpg" alt="pizza2" onclick="showSnackDetails('Піца “Сирно томатна”', 'snack/pizza3.jpg', 'Піца з подвійним сиром та томатами', 'Тісто, моцарелла, чеддер, в\'ялені томати, томатний соус, базилік', '500г', 220)">
+            <p>Піца "Сирно томатна" - 220₴</p>
+        </div>
+
+        <h2>Крутий закусь</h2>
+        <div class="item" data-target="burger-with-fries">
+            <img src="snack/Бургер з картоплею.png" alt="Бургер" onclick="showSnackDetails('Бургер з картоплею', 'snack/Бургер з картоплею.png', 'Класичний бургер з картоплею фрі', 'Булочка, яловича котлета, сир, салат, помідор, огірок, соус, картопля фрі', '400г + 150г картоплі', 240)">
+            <p>Бургер з картоплею - 240₴</p>
+        </div>
+        <div class="item">
+            <img src="snack/Нагетси з соусом BBQ.png" alt="nagets" onclick="showSnackDetails('Нагетси з соусом BBQ', 'snack/Нагетси з соусом BBQ.png', 'Хрусткі курячі нагетси', 'Куряче філе, панірувальні сухарі, яйце, спеції, соус BBQ', '250г', 145)">
+            <p>Нагетси з соусом BBQ - 145₴</p>
+        </div>
+        <div class="item">
+            <img src="snack/Шашлик з курки.png" alt="barbecue" onclick="showSnackDetails('Шашлик з курки', 'snack/Шашлик з курки.png', 'Ніжний шашлик з курячого філе', 'Куряче філе, цибуля, спеції, соус', '300г', 145)">
+            <p>Шашлик з курки - 145₴</p>
+        </div>
+
+        <h2>Гарнір</h2>
+        <div class="item" data-target="french-fries">
+            <img src="snack/Картопля Фрі.png" alt="Картопля фрі" onclick="showSnackDetails('Картопля Фрі', 'snack/Картопля Фрі.png', 'Хрустка картопля фрі з соусами', 'Картопля, олія, сіль, кетчуп, майонез', '200г', 95)">
+            <p>Картопля Фрі - 95₴</p>
+        </div>
+        <div class="item">
+            <img src="snack/Картопля молода з сиром.png" alt="potato" onclick="showSnackDetails('Картопля молода з сиром', 'snack/Картопля молода з сиром.png', 'Молода картопля з сиром та зеленню', 'Молода картопля, вершкове масло, сир, кріп, сметана', '350г', 165)">
+            <p>Картопля молода з сиром - 165₴</p>
+        </div>
+        <div class="item">
+            <img src="snack/Сулугуні в тісті на мангалі.jpg" alt="sugulini" onclick="showSnackDetails('Сулугуні в тісті на мангалі', 'snack/Сулугуні в тісті на мангалі.jpg', 'Грузинський сир сулугуні запечений у тісті', 'Сулугуні, тісто, спеції, соус ткемалі', '250г', 160)">
+            <p>Сулугуні в тісті на мангалі - 160₴</p>
+        </div>
+    </section>
+
+    <div id="snack-modal" class="snack-modal">
+        <div class="snack-modal-content">
+            <button class="close-snack-modal" onclick="closeSnackModal()">&times;</button>
+            <img id="snack-modal-image" src="" alt="">
+            <h3 id="snack-modal-title"></h3>
+            <p id="snack-modal-description"></p>
+            <p class="composition" id="snack-modal-composition"></p>
+            <p class="weight" id="snack-modal-weight"></p>
+            <p class="price" id="snack-modal-price"></p>
+            <button class="custom-button" onclick="addToOrderFromModal()">Замовити</button>
+        </div>
+    </div>
+
+    <div id="modal-overlay" class="modal-overlay">
+        <div id="order-modal" class="modal">
+            <div class="modal-content">
+                <button id="close-modal" class="close-modal-button">&times;</button>
+                <h3>Оформлення замовлення</h3>
+                <form id="order-form">
+                    <label for="category">Оберіть категорію:</label>
+                    <select id="category">
+                        <option value="">Оберіть...</option>
+                        <option value="water">Напої</option>
+                        <option value="restaurant">Ресторанні страви</option>
+                        <option value="snack">Швидкий Перекус</option>
+                    </select>
+                    <div id="menu-list"></div>
+                    <div id="order-summary">
+                        <h4>Ваше замовлення:</h4>
+                        <ul id="selected-items"></ul>
+                        <p id="total-price">Загальна вартість: 0 грн</p>
+                        <button type="button" class="clear-order-button">Очистити замовлення</button>
+                    </div>
+                    <button type="submit">Оформити замовлення</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="order-history-overlay" class="modal-overlay">
+        <div id="order-history-modal" class="modal">
+            <div class="modal-header">
+                <h3>Історія замовлень</h3>
+                <button id="close-order-history-modal" class="close-modal-button">&times;</button>
+            </div>
+            <div id="order-history-scroll-container">
+                <div id="order-history-content"></div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <p> © 2024 BORYSLAV0. Усі права захищено.</p>
+    <p>Телефон: 067 343 4444;</p>
+</footer>
+
+<script src="order.js"></script>
+<script>
+    let currentModalItem = null;
+    const body = document.body;
+
+    function showSnackDetails(title, imageSrc, description, composition, weight, price) {
+        body.classList.add('modal-open');
+        body.style.overflow = 'hidden';
+        currentModalItem = {
+            name: title,
+            price: price,
+            category: 'snack'
+        };
+        const modal = document.getElementById('snack-modal');
+        document.getElementById('snack-modal-image').src = imageSrc;
+        document.getElementById('snack-modal-title').textContent = title;
+        document.getElementById('snack-modal-description').textContent = description;
+        document.getElementById('snack-modal-composition').textContent = `Склад: ${composition}`;
+        document.getElementById('snack-modal-weight').textContent = `Вага: ${weight}`;
+        document.getElementById('snack-modal-price').textContent = `${price} ₴`;
+        modal.classList.add('visible');
+    }
+
+    function closeSnackModal() {
+        body.classList.remove('modal-open');
+        document.getElementById('snack-modal').classList.remove('visible');
+        currentModalItem = null;
+    }
+
+    function addToOrderFromModal() {
+        if (!currentModalItem) return;
+        if (window.orderJs && window.orderJs.addToOrderFromModal) {
+            window.orderJs.addToOrderFromModal(currentModalItem);
+            closeSnackModal();
+        }
+    }
+
+    function openModal() {
+        document.body.classList.add('modal-open');
+        document.getElementById('order-modal').classList.add('visible');
+        document.getElementById('modal-overlay').classList.add('visible');
+    }
+
+    function closeModal() {
+        document.body.classList.remove('modal-open');
+        document.getElementById('order-modal').classList.remove('visible');
+        document.getElementById('modal-overlay').classList.remove('visible');
+    }
+
+    function closeOrderHistoryModal() {
+        document.body.classList.remove('modal-open');
+        document.getElementById('order-history-modal').classList.remove('visible');
+        document.getElementById('order-history-overlay').classList.remove('visible');
+    }
+
+    function setupEventListeners() {
+        document.getElementById('close-modal')?.addEventListener('click', closeModal);
+        document.getElementById('snack-modal').addEventListener('click', function(e) {
+            if (e.target === this) closeSnackModal();
+        });
+        document.getElementById('modal-overlay').addEventListener('click', closeModal);
+        document.getElementById('order-history-overlay').addEventListener('click', closeOrderHistoryModal);
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                if (document.getElementById('snack-modal').classList.contains('visible')) closeSnackModal();
+                else if (document.getElementById('order-modal').classList.contains('visible')) closeModal();
+                else if (document.getElementById('order-history-modal').classList.contains('visible')) closeOrderHistoryModal();
+            }
+        });
+        const urlParams = new URLSearchParams(window.location.search);
+        const itemToOpen = urlParams.get('open');
+        if (itemToOpen) {
+            setTimeout(() => {
+                const targetElement = document.querySelector(`[data-target="${itemToOpen}"]`);
+                if (targetElement) {
+                    const clickableElement = targetElement.querySelector('img') || targetElement;
+                    if (clickableElement) clickableElement.click();
+                }
+            }, 300);
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', setupEventListeners);
+    window.openModal = openModal;
+    window.closeModal = closeModal;
+    window.openOrderHistoryModal = function() {
+        if (!window.orderJs.getCurrentUser()) {
+            window.orderJs.showNotification('Увійдіть, щоб переглянути історію замовлень');
+            return;
+        }
+        document.body.classList.add('modal-open');
+        document.getElementById('order-history-modal').classList.add('visible');
+        document.getElementById('order-history-overlay').classList.add('visible');
+        window.orderJs.loadOrderHistory();
+    };
+    window.closeOrderHistoryModal = closeOrderHistoryModal;
+</script>
+</body>
+</html>

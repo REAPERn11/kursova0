@@ -1,0 +1,1325 @@
+/* Глобальні стилі */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+    background: linear-gradient(to bottom, #ffcccb, #fff6a2);
+    color: #333;
+    box-sizing: border-box;
+    overflow-y: auto;
+}
+
+.burger {
+    border: 5px solid orange; /* Помаранчева рамка */
+    border-radius: 15px; /* Округлення кутів */
+}
+
+
+/* Хедер */
+header {
+    width: 100%;
+    margin: 0;
+    padding: 10px 20px;
+    box-sizing: border-box;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #ff4500;
+    color: white;
+    gap: 10px;
+}
+
+header button {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    font-weight: bold;
+    cursor: pointer;
+    text-align: left;
+}
+
+/* Навігація */
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    flex-grow: 1;
+    order: 2;
+}
+
+
+nav div {
+    margin: 10px 0;
+    text-align: center;
+}
+
+nav div p {
+    margin: 0;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+/* Кнопки */
+.header-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    order: 3;
+}
+
+.head_but {
+    font-size: clamp(14px, 3vw, 20px);
+    padding: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 5px;
+}
+
+.head_but a {
+    margin: 0 3px;
+    white-space: nowrap;
+}
+
+/* Стилі для кнопки "Замовлення" */
+.order-button {
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    background: none;
+    border: none;
+    color: white;
+    font-size: clamp(14px, 2vw, 16px);
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    padding: 10px 20px;
+    background-color: #ffa500;
+    border-radius: 5px;
+}
+.order-button:hover {
+    background-color: #218838;
+    transform: scale(1.05);
+}
+
+.order-button img {
+    margin-right: 8px;
+}
+
+/* Підсумок замовлення */
+#order-summary {
+    margin-top: 20px;
+    padding: 15px;
+    background: linear-gradient(to bottom, #ffcccb, #f7bf7f);
+    border-radius: 5px;
+}
+
+#order-form button[type="submit"],
+.clear-order-button {
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+
+.custom-button {
+    background-color: #ffa500;
+    color: white;
+    font-size: 18px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.custom-button:hover {
+    background-color: #0056b3;
+    transform: scale(1.05);
+}
+
+.custom-button:active {
+    background-color: #003f7f;
+    transform: scale(0.95);
+}
+/* Додаткові ефекти для кнопок */
+.login-button, .user-button, .logout-button {
+    padding: 5px 5px;
+    line-height: 1.5;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    border-radius: 5px;
+}
+.login-button:hover, .user-button:hover {
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+}
+
+.logout-button:hover {
+    box-shadow: 0 4px 8px rgba(220,53,69,0.3);
+}
+
+.order-button:hover {
+    box-shadow: 0 4px 8px rgba(33,136,56,0.3);
+}
+
+/* Анімація при натисканні */
+.login-button:active, .user-button:active, 
+.logout-button:active, .order-button:active {
+    transform: scale(0.95);
+}
+
+/* Стилі для кнопки "Увійти" */
+.login-button {
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+.login-button:hover {
+    background-color: #0056b3;
+    transform: scale(1.05);
+}
+
+.user-buttons-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+}
+/* Стилі для кнопки з іменем користувача */
+.user-button {
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    font-size: 28px;
+    height: 40px;
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+.user-button:hover {
+    background-color: #0056b3;
+    transform: scale(1.05);
+}
+
+/* Стилі для кнопки "Вийти" */
+.logout-button {
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    display: flex;
+    font-size: 25px;
+    height: 35px;
+    text-align: center;
+    width: 100%;
+}
+.logout-button:hover {
+    background-color: #dc3545;
+    transform: scale(1.05);
+}
+
+.user-name {
+    margin-top: 10px;
+    font-size: 14px;
+    font-weight: bold;
+    color: #333;
+    text-align: center;
+    max-height: 20px;
+    overflow: hidden;
+}
+
+/* Слайдер */
+.slider-container {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 20px auto;
+    overflow: hidden;
+    padding: 0 30px;
+    max-width: 1200px;
+}
+
+.slider {
+    display: flex;
+    gap: 20px;
+    justify-content: flex-start;
+    transition: transform 0.5s ease-in-out;
+    max-width: 100%;
+}
+
+.slide {
+    border: 3px solid #ffa500;
+    flex: 0 0 calc(33.33% - 20px);
+    max-width: 300px;
+    background: #f7dd69;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    transition: transform 0.3s ease-in-out;
+}
+
+.slide img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+.slide p {
+    margin-top: 10px;
+    font-size: 1rem;
+    font-weight: bold;
+    color: #333;
+}
+
+.slide:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+}
+
+.arrow {
+    background: #ff4500;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.5rem;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    transition: background 0.3s;
+}
+
+.arrow:hover {
+    background: #ff6347;
+}
+
+.left-arrow {
+    left: 15px;
+}
+
+.right-arrow {
+    right: 15px;
+}
+
+/* Інформаційні блоки */
+.info-box {
+    width: 550px;
+    height: 260px;
+    border: 2px solid #ff4500;
+    padding: 15px;
+    overflow-y: auto;
+    margin: 20px auto;
+    text-align: justify;
+    background-color: #f7dd69;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.text-box {
+    width: 550px;
+    height: 200px;
+    border: 2px solid #ff4500;
+    padding: 15px;
+    overflow-y: auto;
+    margin: 20px auto;
+    text-align: justify;
+    background-color: #f7dd69;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Категорії */
+.category-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px 0;
+}
+
+.category-buttons button {
+    background-color: #ffa500;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background-color 0.3s;
+}
+
+.category-buttons button:hover {
+    background-color: #ff4500;
+}
+
+/* Стилі для блоку з невидимим бордером */
+.invisible-border {
+    margin: 20px auto; /* Відступи зверху та знизу, auto - для центрування */
+    padding: 15px;
+    max-width: 90%; /* Обмеження ширини з відступами від країв */
+    text-align: center;
+    border: 2px solid transparent; /* Невидимий бордер для структури */
+    border-radius: 10px;
+    background-color: rgba(247, 221, 105, 0.7); /* Напівпрозорий фон */
+}
+
+.invisible-border h3 {
+    margin: 0;
+    font-size: 1.2rem;
+    line-height: 1.6;
+    color: #333;
+}
+
+/* Списки */
+.facts ul, .about p {
+    text-align: center;
+    list-style-position: inside;
+}
+
+.facts ul {
+    list-style-position: inside;
+    margin: 0 auto;
+    padding: 0;
+    max-width: 400px;
+    text-align: left;
+    word-wrap: break-word;
+}
+
+.facts li {
+    margin: 10px 0;
+    line-height: 1.6;
+}
+
+/* Підвал */
+footer {
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-color: #ff4500;
+    color: white;
+    text-align: center;
+    padding: 10px 0;
+    box-sizing: border-box;
+}
+
+/* Модальні вікна */
+.modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    width: 90%;
+    max-width: 500px;
+    max-height: 90vh;
+    overflow-y: auto;
+    display: none;
+    z-index: 1001;
+}
+
+#order-modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    max-width: 500px;
+    max-height: 90vh;
+    overflow-y: auto; /* Увімкнути прокрутку */
+    background: rgb(219, 113, 14);
+    border-radius: 10px;
+    padding: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    z-index: 1001;
+    display: none;
+    /* Нові стилі для скроллбару ззовні */
+    scrollbar-gutter: stable; /* Фіксує місце під скроллбар */
+    padding-right: 3px; /* Відступ праворуч - 0, бо скроллбар ззовні */
+}
+
+#order-modal.visible {
+    display: block;
+}
+
+#close-modal {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    cursor: pointer;
+}
+
+
+#modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 1000;
+    display: none;
+}
+
+
+#modal-overlay.visible {
+    display: block;
+}
+
+#order-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.modal-content, .modall-content {
+    max-height: 120vh;
+    overflow-y: hidden;
+    padding: 20px;
+    margin: 20px auto;
+}
+
+.modal-content-wrapper {
+    padding-right: 16px; /* Компенсує відсутній внутрішній відступ */
+    max-height: 100%;
+    overflow: hidden; /* Приховує внутрішній скролл */
+}
+
+.modal-content {
+    background: linear-gradient(to bottom, #ffcccb, #fff6a2);
+    padding: 20px;
+    margin: 20px auto;
+    border-radius: 10px;
+    width: auto;
+    height: auto;
+    position: relative;
+    z-index: 1001;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    pointer-events: auto; /* Дозволяє кліки всередині контенту */
+    overflow-y: visible;
+    scrollbar-width: none; /* Для Firefox */
+    -ms-overflow-style: none; /* Для IE та Edge */
+    max-height: 100%;
+    overflow-y: visible; /* Вимкнути внутрішню прокрутку */
+}
+
+.modal-content::-webkit-scrollbar {
+    display: none; /* Для Chrome, Safari та Opera */
+}
+
+.modall-content {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 20px;
+}
+
+/* Стилі для модального вікна */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0,0,0,0.5);
+    display: none;
+    z-index: 1000;
+}
+
+.modal-overlay.visible {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal {
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    width: 90%;
+    max-width: 500px;
+    max-height: 90vh;
+    overflow-y: auto;
+    display: none;
+}
+
+.modal.visible {
+    display: block;
+}
+
+.close-modal-button {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+#category {
+    padding: 8px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+.clear-order-button {
+    background: #f44336;
+    color: white;
+    margin-top: 10px;
+}
+
+.clear-order-button:hover {
+    background-color: #d32f2f;
+}
+
+
+/* Додайте ці стилі */
+#order-form button[type="submit"] {
+    background: #ff4500;
+    color: white;
+}
+
+#order-form button[type="submit"]:hover {
+    background-color: #1a5bb8;
+}
+
+#order-form button[type="submit"]:active {
+    background-color: #0f4aa3;
+}
+
+.categories label {
+    display: block;
+    margin: 10px 0;
+    font-size: 1.2rem;
+}
+
+.hidden {
+    visibility: hidden;
+    opacity: 0;
+}
+
+/* Модальне вікно історії замовлень */
+#order-history-modal {
+    background: linear-gradient(to bottom, #ffcccb, #fff6a2);
+    border-radius: 10px;
+    width: 90%;
+    max-width: 800px;
+    height: 80vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .modal-header {
+    padding: 15px 20px;
+    border-bottom: 2px solid #ff4500;
+    background: linear-gradient(to bottom, #ffcccb, #fff6a2);
+    flex-shrink: 0;
+  }  
+
+  #order-history-scroll-container {
+    flex: 1;
+    overflow: hidden;
+    position: relative;
+  }    
+
+#order-history-modal.visible {
+    display: block;
+}
+
+#order-history-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 1000;
+    display: none;
+  }
+  
+  #order-history-overlay.visible {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+#order-history-content {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  overflow-y: auto;
+  padding: 20px;
+  scrollbar-gutter: stable; /* Фіксує місце під скроллбар */
+    padding-right: 3px; /* Відступ праворуч - 0, бо скроллбар ззовні */
+}
+
+/* Стилізація скроллбару (для WebKit) */
+#order-history-content::-webkit-scrollbar {
+    width: 16px; /* Ширина скроллбару */
+}
+
+#order-history-content::-webkit-scrollbar-thumb {
+    background: #ff4500;
+    border-radius: 8px;
+    border: 3px solid white; /* Обводка, щоб скроллбар "виступав" */
+}
+
+#order-history-content::-webkit-scrollbar-track {
+    background: transparent; /* Прозорий трек */
+}
+
+#order-modal::-webkit-scrollbar {
+    width: 16px; /* Ширина скроллбару (можна збільшити) */
+}
+
+#order-modal::-webkit-scrollbar-thumb {
+    background: #ff4500;
+    border-radius: 8px;
+    border: 3px solid #e9dd75; /* Обводка, щоб скроллбар "виступав" */
+}
+
+#order-modal::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.order-item {
+    background-color: #f7dd69;
+    border: 2px solid #ff4500;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.order-item:last-child {
+    margin-bottom: 0;
+}
+
+.order-item p {
+    margin: 5px 0;
+}
+
+.order-item strong {
+    color: #ff4500;
+}
+/* Меню */
+#menu {
+    padding: 20px;
+}
+
+#menu-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+
+
+.menu-item label {
+    margin-left: 8px;
+}
+
+#menu-items {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.menu-item img {
+    max-width: 100%;
+    border-radius: 10px;
+}
+
+/* Сітка */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    padding: 20px;
+}
+
+.item {
+    background-color: #f7dd69;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    padding: 15px;
+    text-align: center;
+    transition: transform 0.2s, border 0.2s;
+    border: 3px solid #ffa500;
+}
+
+.item img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+}
+
+.item p {
+    margin-top: 10px;
+    font-size: 1.2rem;
+    color: #333;
+}
+
+.item:hover {
+    transform: scale(1.05);
+    border: 3px solid #ff4500;
+}
+
+.grid h2 {
+    grid-column: 1 / -1;
+    margin: 20px 0 10px;
+    font-size: 1.5rem;
+    color: #ff4500;
+    text-align: center;
+}
+
+/* Логотип */
+.logo {
+    width: 80px;
+    height: auto;
+    margin-right: 15px;
+}
+
+/* Про нас */
+.about {
+    background-color: linear-gradient(to bottom, #ffcccbb7, #fff6a296);
+    padding: 40px 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    margin: 40px auto;
+    max-width: 800px;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.about:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+.about h3 {
+    font-size: 2rem;
+    color: #ff4500;
+    margin-bottom: 20px;
+}
+
+.about-content {
+    text-align: left;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #000000;
+}
+
+.about-content p {
+    margin-bottom: 20px;
+}
+
+.about-content p:last-child {
+    margin-bottom: 0;
+}
+
+/* Стилі для модального вікна з деталями напою */
+.drink-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    z-index: 1002;
+    justify-content: center;
+    align-items: center;
+}
+
+.drink-modal.visible {
+    display: flex;
+}
+
+.drink-modal-content {
+    background: linear-gradient(to bottom, #ffcccb, #fff6a2);
+    padding: 30px;
+    border-radius: 15px;
+    max-width: 600px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.drink-modal-content img {
+    width: 100%;
+    max-height: 300px;
+    object-fit: contain;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.drink-modal-content h3 {
+    color: #ff4500;
+    margin-bottom: 15px;
+    font-size: 1.8rem;
+}
+
+.drink-modal-content p {
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+.drink-modal-content .price {
+    font-weight: bold;
+    font-size: 1.3rem;
+    color: #ff4500;
+    margin-top: 15px;
+}
+
+.close-drink-modal {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    background: none;
+    border: none;
+    color: #ff4500;
+}
+
+/* Стилі для модального вікна з деталями страви */
+.dish-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s, visibility 0.3s;
+}
+
+.dish-modal.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+.dish-modal-content {
+    background: linear-gradient(to bottom, #ffcccb, #fff6a2);
+    padding: 30px;
+    border-radius: 15px;
+    max-width: 600px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.dish-modal-content img {
+    width: 100%;
+    max-height: 300px;
+    object-fit: contain;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.dish-modal-content h3 {
+    color: #ff4500;
+    margin-bottom: 15px;
+    font-size: 1.8rem;
+}
+
+.dish-modal-content p {
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+.dish-modal-content .price {
+    font-weight: bold;
+    font-size: 1.3rem;
+    color: #ff4500;
+    margin-top: 15px;
+}
+
+.dish-modal-content .composition {
+    font-style: italic;
+    color: #555;
+}
+
+.close-dish-modal {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    background: none;
+    border: none;
+    color: #ff4500;
+}
+
+/* Стилі для модального вікна з деталями перекусу */
+.snack-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    z-index: 1002;
+    justify-content: center;
+    align-items: center;
+}
+
+.snack-modal.visible {
+    display: flex;
+}
+
+.snack-modal-content {
+    background: linear-gradient(to bottom, #ffcccb, #fff6a2);
+    padding: 30px;
+    border-radius: 15px;
+    max-width: 600px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.snack-modal-content img {
+    width: 100%;
+    max-height: 300px;
+    object-fit: contain;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.snack-modal-content h3 {
+    color: #ff4500;
+    margin-bottom: 15px;
+    font-size: 1.8rem;
+}
+
+.snack-modal-content p {
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+.snack-modal-content .price {
+    font-weight: bold;
+    font-size: 1.3rem;
+    color: #ff4500;
+    margin-top: 15px;
+}
+
+.snack-modal-content .composition {
+    font-style: italic;
+    color: #555;
+}
+
+.snack-modal-content .weight {
+    font-weight: bold;
+}
+
+.close-snack-modal {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    background: none;
+    border: none;
+    color: #ff4500;
+}
+
+.drink-modal-content button.custom-button,
+.dish-modal-content button.custom-button,
+.snack-modal-content button.custom-button {
+    margin-top: 20px;
+    padding: 10px 20px;
+    background-color: #ff4500;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.drink-modal-content button.custom-button:hover,
+.dish-modal-content button.custom-button:hover,
+.snack-modal-content button.custom-button:hover {
+    background-color: #e03e00;
+}
+
+.notification {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #4CAF50;
+    color: white;
+    padding: 15px 25px;
+    border-radius: 5px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    z-index: 2000;
+    opacity: 0;
+    transition: opacity 0.5s;
+}
+
+.notification.show {
+    opacity: 1;
+}
+
+@keyframes fadeInOut {
+    0% { opacity: 0; top: 0; }
+    10% { opacity: 1; top: 20px; }
+    90% { opacity: 1; top: 20px; }
+    100% { opacity: 0; top: 0; }
+}
+
+
+
+.clear-order-button {
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background-color 0.3s;
+}
+
+.clear-order-button:hover {
+    background-color: #c82333;
+}
+
+/* Анімація для модальних вікон */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.dish-modal.visible,
+.snack-modal.visible,
+.drink-modal.visible {
+    animation: fadeIn 0.3s ease;
+}
+
+/* Медіа-запити */
+
+@media (max-width: 1024px) {
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .header-buttons {
+        margin-top: 10px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .category-buttons {
+        flex-direction: column;
+    }
+
+    nav div {
+        width: 100%;
+    }
+
+    .slide {
+        flex: 0 0 calc(50% - 20px);
+    }
+}
+
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        padding: 10px;
+    }
+
+    header-buttons {
+        order: 2;
+        width: 100%;
+        justify-content: center;
+        margin-top: 10px;
+    }
+
+    .head_but {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    header a button {
+        font-size: 14px;
+        padding: 8px 12px;
+    }
+
+    nav {
+        order: 3;
+        width: 100%;
+    }   
+
+    nav div {
+        border-width: 3px;
+        padding: 8px;
+    }
+
+    .user-buttons-container {
+        flex-direction: column;
+    }
+
+    .category-buttons a button {
+        padding: 8px 15px;
+        font-size: 14px;
+    }
+
+    .burger-section img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .facts, .about {
+        padding: 10px;
+    }
+
+    .slide {
+        flex: 0 0 calc(100% - 20px);
+    }
+
+    .arrow {
+        padding: 8px 12px;
+        font-size: 1.2rem;
+    }
+    .invisible-border {
+        max-width: 95%; /* Трохи більше ширини на малих екранах */
+        padding: 10px;
+        margin: 15px auto;
+    }
+    
+    .invisible-border h3 {
+        font-size: 1rem;
+    }
+
+    /* Модальні вікна на малих екранах */
+    .modal-content, .modall-content {
+        width: 95%;
+        padding: 15px;
+        max-height: auto;
+    }
+    
+    #menu-list {
+        grid-template-columns: 1fr;
+    }
+    #order-history-modal {
+        width: 95%;
+        max-height: 90vh;
+    }
+    #order-history-content {
+        max-height: calc(90vh - 80px);
+    }
+}
+
+@media (max-width: 480px) {
+
+    .head_but a {
+        font-size: 14px;
+        padding: 5px;
+    }
+
+    .order-button, .user-button, .logout-button {
+        padding: 5px 8px;
+        font-size: 14px;
+    }
+
+    nav div {
+        padding: 5px;
+        font-size: 12px;
+    }
+
+    nav div a {
+        margin: 0 3px;
+        font-size: 12px;
+    }
+
+    .category-buttons a button {
+        padding: 5px 10px;
+        font-size: 12px;
+    }
+
+    .header-buttons button {
+        font-size: 12px;
+        padding: 8px;
+    }
+
+    .facts, .about {
+        padding: 5px;
+    }
+
+    footer {
+        font-size: 12px;
+        text-align: center;
+    }
+
+    .slider-container {
+        padding: 0 10px;
+    }
+
+    .slide {
+        flex: 0 0 calc(100% - 10px);
+        max-width: 100%;
+        padding: 8px;
+    }
+
+    .slide p {
+        font-size: 0.8rem;
+    }
+
+    .arrow {
+        padding: 6px 10px;
+        font-size: 1rem;
+    }
+
+    /* Модальні вікна на дуже малих екранах */
+    .modal-content, .modall-content {
+        padding: 10px;
+    }
+    
+    #category {
+        font-size: 14px;
+    }
+}
+

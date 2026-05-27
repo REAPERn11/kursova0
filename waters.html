@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BORYSLAV0 - Напої</title>
+    <link rel="icon" href="logo.png" type="image/x-icon">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body.modal-open {
+            overflow: hidden;
+            width: 100%;
+            padding-right: 15px;
+            position: relative;
+        }
+        body.modal-open::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, #ffcccb, #fff6a2);
+            z-index: -1;
+        }
+        body::before {
+            transition: opacity 0.3s ease;
+        }
+        body.modal-open::before {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="index.html">
+        <button type="submit" class="button" role="button">
+            <img src="golovna/pig.jpg" alt="">
+        </button>
+    </a>
+    <nav>
+        <div class="head_but" style=" padding: 10px; display: inline-block;">
+            <a href="waters.html" style="margin: 0 5px;">Напої</a>
+            <a href="restoran.html" style="margin: 0 5px;">Ресторанні страви</a>
+            <a href="snack.html" style="margin: 0 5px;">Швидкий Перекус</a>
+        </div>
+    </nav>
+    <div id="auth-buttons" class="header-buttons"></div>
+</header>
+
+<main>
+    <section class="grid">
+        <h2>Мінеральна/Звичайна вода</h2>
+        <div class="item" data-target="1kg-power">
+            <img src="water/gantel.png" alt="1 kg потужності" onclick="showDrinkDetails('1 kg потужності', 'water/gantel.png', 'Енергетичний напій з високим вмістом кофеїну. Об\'єм: 0.5л. Виробник: Україна.', 76)">
+            <p>1 kg потужності - 76₴</p>
+        </div>
+        <div class="item">
+            <img src="water/rocceta.png" alt="rocchetta" onclick="showDrinkDetails('Мінеральна негазована Rocchetta', 'water/rocceta.png', 'Мінеральна вода з Альп, багата на корисні мінерали. Об\'єм: 0.75л. Виробник: Італія.', 45)">
+            <p>Мінеральна негазована Rocchetta - 45₴</p>
+        </div>
+        <div class="item">
+            <img src="water/буковина.png" alt="буковина" onclick="showDrinkDetails('Буковія Квасова', 'water/буковина.png', 'Освіжаючий квас на основі натурального хлібного сусла. Об\'єм: 0.5л. Виробник: Україна.', 50)">
+            <p>Буковія Квасова - 50₴</p>
+        </div>
+
+        <h2>Класика квасу</h2>
+        <div class="item" data-target="yarylo">
+            <img src="water/yarylo.png" alt="Квас Ярило" onclick="showDrinkDetails('Квас Ярило', 'water/yarylo.png', 'Традиційний український квас з натуральних інгредієнтів. Об\'єм: 0.5л. Виробник: Україна.', 35)">
+            <p>Квас Ярило - 35₴</p>
+        </div>
+        <div class="item">
+            <img src="water/лидский.png" alt="kvas1" onclick="showDrinkDetails('Квас Лидсикй', 'water/лидский.png', 'Білоруський квас з солодових екстрактів. Об\'єм: 0.5л. Виробник: Білорусь.', 55)">
+            <p>Квас Лидсикй - 55₴</p>
+        </div>
+        <div class="item">
+            <img src="water/очаковский.png" alt="kvas2" onclick="showDrinkDetails('Квас Очаковский', 'water/очаковский.png', 'Класичний російський квас з темного солоду. Об\'єм: 0.5л. Виробник: Росія.', 65)">
+            <p>Квас Очаковский - 65₴</p>
+        </div>
+
+        <h2>Солодкі водички</h2>
+        <div class="item">
+            <img src="water/fanta.png" alt="fanta" onclick="showDrinkDetails('Fanta', 'water/fanta.png', 'Газований напій з апельсиновим соком. Об\'єм: 0.33л. Виробник: США.', 30)">
+            <p>Fanta - 30₴</p>
+        </div>
+        <div class="item">
+            <img src="water/kola.png" alt="ne_kola" onclick="showDrinkDetails('Точно не та кола', 'water/kola.png', 'Газований напій зі смаком ванілі та кориці. Об\'єм: 0.33л. Виробник: Україна.', 49)">
+            <p>Точно не та кола - 49₴</p>
+        </div>
+        <div class="item" data-target="baykal">
+            <img src="water/baykal.png" alt="Байкал" onclick="showDrinkDetails('Байкал', 'water/baykal.png', 'Радянський газований напій з екстрактами трав. Об\'єм: 0.33л. Виробник: Росія.', 40)">
+            <p>Байкал - 40₴</p>
+        </div>
+    </section>
+
+    <!-- Модальне вікно для деталей напою -->
+    <div id="drink-modal" class="drink-modal">
+        <div class="drink-modal-content">
+            <button class="close-drink-modal" onclick="closeDrinkModal()">&times;</button>
+            <img id="drink-modal-image" src="" alt="">
+            <h3 id="drink-modal-title"></h3>
+            <p id="drink-modal-description"></p>
+            <p class="price" id="drink-modal-price"></p>
+            <button class="custom-button" onclick="addToOrderFromModal()">Замовити</button>
+        </div>
+    </div>
+    
+    <!-- Модальне вікно для замовлення -->
+    <div id="modal-overlay" class="modal-overlay">
+        <div id="order-modal" class="modal">
+            <div class="modal-content">
+                <button id="close-modal" class="close-modal-button">&times;</button>
+                <h3>Оформлення замовлення</h3>
+                <form id="order-form">
+                    <label for="category">Оберіть категорію:</label>
+                    <select id="category">
+                        <option value="">Оберіть...</option>
+                        <option value="water">Напої</option>
+                        <option value="restaurant">Ресторанні страви</option>
+                        <option value="snack">Швидкий Перекус</option>
+                    </select>
+                    <div id="menu-list"></div>
+                    <div id="order-summary">
+                        <h4>Ваше замовлення:</h4>
+                        <ul id="selected-items"></ul>
+                        <p id="total-price">Загальна вартість: 0 грн</p>
+                        <button type="button" class="clear-order-button">Очистити замовлення</button>
+                    </div>
+                    <button type="submit">Оформити замовлення</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальне вікно для історії замовлень -->
+    <div id="order-history-overlay" class="modal-overlay">
+        <div id="order-history-modal" class="modal">
+            <div class="modal-header">
+                <h3>Історія замовлень</h3>
+                <button id="close-order-history-modal" class="close-modal-button">&times;</button>
+            </div>
+            <div id="order-history-scroll-container">
+                <div id="order-history-content"></div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <p> © 2024 BORYSLAV0. Усі права захищено.</p>
+    <p>Телефон: 067 343 4444;</p>
+</footer>
+
+<script src="order.js"></script>
+<script>
+    let currentModalItem = null;
+    const body = document.body;
+
+    function showDrinkDetails(title, imageSrc, description, price) {
+        body.classList.add('modal-open');
+        currentModalItem = {
+            name: title,
+            price: price,
+            category: 'water'
+        };
+        document.getElementById('drink-modal-image').src = imageSrc;
+        document.getElementById('drink-modal-image').alt = title;
+        document.getElementById('drink-modal-title').textContent = title;
+        document.getElementById('drink-modal-description').textContent = description;
+        document.getElementById('drink-modal-price').textContent = `${price} ₴`;
+        document.getElementById('drink-modal').classList.add('visible');
+    }
+
+    function closeDrinkModal() {
+        body.classList.remove('modal-open');
+        document.getElementById('drink-modal').classList.remove('visible');
+        currentModalItem = null;
+    }
+
+    function addToOrderFromModal() {
+        if (!currentModalItem) return;
+        if (window.orderJs && window.orderJs.addToOrderFromModal) {
+            window.orderJs.addToOrderFromModal(currentModalItem);
+            closeDrinkModal();
+        }
+    }
+
+    function openModal() {
+        document.body.classList.add('modal-open');
+        document.getElementById('order-modal').classList.add('visible');
+        document.getElementById('modal-overlay').classList.add('visible');
+    }
+
+    function closeModal() {
+        document.body.classList.remove('modal-open');
+        document.getElementById('order-modal').classList.remove('visible');
+        document.getElementById('modal-overlay').classList.remove('visible');
+    }
+
+    function closeOrderHistoryModal() {
+        document.body.classList.remove('modal-open');
+        document.getElementById('order-history-modal').classList.remove('visible');
+        document.getElementById('order-history-overlay').classList.remove('visible');
+    }
+
+    function setupEventListeners() {
+        document.getElementById('close-modal')?.addEventListener('click', closeModal);
+        document.getElementById('drink-modal').addEventListener('click', function(e) {
+            if (e.target === this) closeDrinkModal();
+        });
+        document.getElementById('modal-overlay').addEventListener('click', closeModal);
+        document.getElementById('order-history-overlay').addEventListener('click', closeOrderHistoryModal);
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                if (document.getElementById('drink-modal').classList.contains('visible')) closeDrinkModal();
+                else if (document.getElementById('order-modal').classList.contains('visible')) closeModal();
+                else if (document.getElementById('order-history-modal').classList.contains('visible')) closeOrderHistoryModal();
+            }
+        });
+        const urlParams = new URLSearchParams(window.location.search);
+        const itemToOpen = urlParams.get('open');
+        if (itemToOpen) {
+            setTimeout(() => {
+                const targetElement = document.querySelector(`[data-target="${itemToOpen}"]`);
+                if (targetElement) {
+                    const clickableElement = targetElement.querySelector('img') || targetElement;
+                    if (clickableElement) clickableElement.click();
+                }
+            }, 300);
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', setupEventListeners);
+    window.openModal = openModal;
+    window.closeModal = closeModal;
+    window.openOrderHistoryModal = function() {
+        if (!window.orderJs.getCurrentUser()) {
+            window.orderJs.showNotification('Увійдіть, щоб переглянути історію замовлень');
+            return;
+        }
+        document.body.classList.add('modal-open');
+        document.getElementById('order-history-modal').classList.add('visible');
+        document.getElementById('order-history-overlay').classList.add('visible');
+        window.orderJs.loadOrderHistory();
+    };
+    window.closeOrderHistoryModal = closeOrderHistoryModal;
+</script>
+</body>
+</html>
